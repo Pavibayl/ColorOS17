@@ -1,6 +1,6 @@
 # Oplus Visual/Animation Unlock (Turbo 6V)
 
-Magisk module for **OnePlus Turbo 6V (PLY110, ColorOS 16/17 China)** that restores blur/animations and enables AOD/lockscreen clock-transition related feature flags (PLK110-style), while forcing 120Hz.
+Magisk module for **OnePlus Turbo 6V (PLY110, ColorOS 17.0.0.102 China)** that restores blur/animations and enables AOD/lockscreen clock-transition related feature flags (PLK110-style), while forcing 120Hz.
 
 ## Screenshots: before / after
 
