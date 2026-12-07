@@ -1,6 +1,6 @@
 id=dev.user.visualanim
 name=Oplus Visual/Animation Unlock (Turbo 6V)
-version=2.3.1
-versionCode=231
+version=2.4.0
+versionCode=240
 author=pavibayl (https://t.me/pavibayloff)
-description=Restores blur/animations and enables AOD/lockscreen clock transition flags (PLK110-style) on OnePlus Turbo 6V (PLY110). Forces 120Hz with watchdog. Reboot to apply. Remove to rollback.
+description=Restores blur/animations and enables AOD/lockscreen clock transition flags (PLK110-style) on OnePlus Turbo 6V (PLY110). Forces the ColorOS High/120Hz policy (not 90Hz) with a persistent watchdog. Reboot to apply. Remove to rollback.

@@ -43,7 +43,22 @@ Originals are full-resolution 1272×2772 screenshots; previews below are scaled 
   - `/my_product/etc/extension/com.oplus.app-features.xml`
   - `/my_product/etc/extension/com.oplus.oplus-feature.xml`
 - Adds AOD/clock-transition related flags (including `panoramic_aod`, `aod_support`, clock transition flags).
-- Forces 120Hz settings and runs a post-boot watchdog (~20 min) because ColorOS may reset refresh-rate settings.
+- Forces the ColorOS **High** refresh policy (`oplus_customize_screen_refresh_rate=3`) instead of the 90 Hz policy, then keeps `peak_refresh_rate=120` with a persistent watchdog.
+
+## Why transitions lagged in v2.3.1
+
+On ColorOS 17 the secure setting `oplus_customize_screen_refresh_rate` selects the display policy:
+
+| Value | Policy |
+|---|---|
+| `0` | Auto |
+| `1` | 90 Hz |
+| `2` | Standard 60 Hz |
+| `3` | High / maximum (120 Hz) |
+
+v2.3.1 wrote `1` (90 Hz). ColorOS therefore rewrote `peak_refresh_rate` back to `90` after screen-on/unlock, and the AOD → lockscreen → home transition had to switch `30 → 120 → 90 Hz` mid-animation. The GPU itself was **not** throttled: Adreno 810 ran with `max_pwrlevel=0`, `max_clock=1150 MHz`, `thermal_pwrlevel=0`, thermal status `0`.
+
+v2.4.0 switches the policy to `3`, so the UI stays on the 120 Hz policy and the transition no longer drops to 90 Hz. Measured with the fix: `peak=120`, `min=120` and the value survives screen off/on.
 
 ## Important notes
 - **No system/super partition writes.** All changes are Magisk bind-mounts/props/settings.
@@ -65,7 +80,7 @@ Originals are full-resolution 1272×2772 screenshots; previews below are scaled 
 The Magisk-installable ZIP must contain `module.prop` at the root.
 
 ```bash
-zip -r dist/oplus-visual-anim-unlock-v2.3.1.zip module.prop system.prop post-fs-data.sh service.sh my_product_etc_extension
+zip -r dist/oplus-visual-anim-unlock-v2.4.0.zip module.prop system.prop post-fs-data.sh service.sh my_product_etc_extension
 ```
 
 ## License

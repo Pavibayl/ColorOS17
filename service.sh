@@ -2,7 +2,7 @@
 MODDIR=${0%/*}
 LOG=/data/local/tmp/dev_user.visualanim.log
 {
-  echo "=== $(date) visualanim service v2.3.1 start ==="
+  echo "=== $(date) visualanim service v2.4.0 start ==="
   echo "author: pavibayl (https://t.me/pavibayloff)"
   resetprop -n ro.launcher.blur.appLaunch 1
   resetprop -n ro.oplus.display.disable.volume_blur 0
@@ -34,13 +34,17 @@ LOG=/data/local/tmp/dev_user.visualanim.log
     settings put system system_material_blur_enable 1
     settings put system system_material_blur_changed_by_user 1
     settings put global accessibility_reduce_transparency 0
-    # force 120Hz (ColorOS sometimes resets system min/peak to 0/90)
+    # Force ColorOS "High" refresh mode.
+    # oplus_customize_screen_refresh_rate: 0=auto, 1=90Hz, 2=60Hz, 3=High/max.
+    # Setting it to 1 (old v2.3.1) actually selected the 90Hz policy and made
+    # ColorOS rewrite peak_refresh_rate=90 after every unlock -> laggy transitions.
+    settings put secure oplus_customize_screen_refresh_rate 3
+    settings put secure oplus_refreshrate_override 1
     settings put system peak_refresh_rate 120.0
     settings put system min_refresh_rate 120.0
     settings put system user_refresh_rate 120.0
     settings put global peak_refresh_rate 120.0
     settings put global min_refresh_rate 120.0
-    settings put secure oplus_customize_screen_refresh_rate 1
     settings put secure min_refresh_rate 120.0
     settings put secure peak_refresh_rate 120.0
   }
@@ -48,21 +52,30 @@ LOG=/data/local/tmp/dev_user.visualanim.log
   apply
   echo "settings_applied"
 
-  # watchdog: ColorOS may reset refresh-rate settings after unlock/power events
-  n=0
-  while [ $n -lt 120 ]; do
+  # Watchdog: ColorOS may rewrite refresh-rate settings after screen/power events.
+  # The decisive key is the secure "High" mode (3); if it drops to 1 (90Hz mode),
+  # peak_refresh_rate will keep coming back as 90 no matter what we write.
+  while true; do
     cur=$(settings get system peak_refresh_rate 2>/dev/null)
     min=$(settings get system min_refresh_rate 2>/dev/null)
+    cust=$(settings get secure oplus_customize_screen_refresh_rate 2>/dev/null)
+    fixed=0
+    if [ "$cust" != "3" ]; then
+      settings put secure oplus_customize_screen_refresh_rate 3
+      fixed=1
+    fi
     if [ "$cur" != "120.0" ] && [ "$cur" != "120.00001" ] && [ "$cur" != "120" ] || [ "$min" != "120.0" ] && [ "$min" != "120.00001" ] && [ "$min" != "120" ]; then
-      echo "$(date) watchdog fix peak=$cur min=$min"
       settings put system peak_refresh_rate 120.0
       settings put system min_refresh_rate 120.0
       settings put system user_refresh_rate 120.0
       settings put global peak_refresh_rate 120.0
       settings put global min_refresh_rate 120.0
+      fixed=1
     fi
-    n=$((n+1))
-    sleep 10
+    if [ "$fixed" = "1" ]; then
+      echo "$(date) watchdog fix peak=$cur min=$min cust=$cust"
+    fi
+    sleep 30
   done
 
   echo "done"

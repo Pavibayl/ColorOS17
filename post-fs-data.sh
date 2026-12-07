@@ -2,7 +2,7 @@
 MODDIR=${0%/*}
 LOG=/data/local/tmp/dev_user.visualanim.log
 exec >>"$LOG" 2>&1
-echo "=== $(date) visualanim post-fs-data v2.3.1 ==="
+echo "=== $(date) visualanim post-fs-data v2.4.0 ==="
 
 resetprop -n ro.launcher.blur.appLaunch 1
 resetprop -n ro.oplus.display.disable.volume_blur 0
