@@ -2,6 +2,37 @@
 
 Magisk module for **OnePlus Turbo 6V (PLY110, ColorOS 16/17 China)** that restores blur/animations and enables AOD/lockscreen clock-transition related feature flags (PLK110-style), while forcing 120Hz.
 
+## Screenshots: before / after
+
+Originals are full-resolution 1272×2772 screenshots; previews below are scaled down. Click an image to open the full-size version.
+
+<table>
+  <tr>
+    <th align="center">Before</th>
+    <th align="center">After</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="assets/screenshots/b1.jpg"><img src="assets/screenshots/b1.jpg" width="320" alt="Before 1"></a><br>
+      <sub>b1.jpg</sub>
+    </td>
+    <td align="center">
+      <a href="assets/screenshots/a1.jpg"><img src="assets/screenshots/a1.jpg" width="320" alt="After 1"></a><br>
+      <sub>a1.jpg</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="assets/screenshots/b2.jpg"><img src="assets/screenshots/b2.jpg" width="320" alt="Before 2"></a><br>
+      <sub>b2.jpg</sub>
+    </td>
+    <td align="center">
+      <a href="assets/screenshots/a2.jpg"><img src="assets/screenshots/a2.jpg" width="320" alt="After 2"></a><br>
+      <sub>a2.jpg</sub>
+    </td>
+  </tr>
+</table>
+
 ## Author
 - **pavibayl**
 - Telegram: https://t.me/pavibayloff
