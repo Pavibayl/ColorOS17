@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<extend_features>
+
+	<app_feature name="com.android.launcher.recent_lock_limit_num" args="String:8|10-16|15-24|20"/>
+
+	<app_feature name="com.oplus.systemui.panoramic_aod.enable" args="boolean:true"/>
+
+	<app_feature name="com.oplus.battery.life.mode.notificate" args="int:1"/>
+
+	<app_feature name="os.charge.settings.smartchargeswitch.open"/>
+
+	<app_feature name="os.charge.settings.batterysettings.batteryhealth"/>
+
+	<app_feature name="com.oplus.aiwriter.input_entrance_enabled" args="boolean:true"/>
+
+	<app_feature name="com.android.launcher.minimum_memory_support" args="boolean:true"/>
+
+	<app_feature name="com.oplus.mediaturbo.tencent_meeting" args="boolean:true"/>
+
+	<app_feature name="oplus.osense.appmng.clear_level" args="String:8-3"/>
+
+	<app_feature name="oplus.osense.appmng.hyb_level" args="String:8-3"/>
+
+	<app_feature name="com.oplus.mediaturbo.game_live" args="boolean:true"/>
+
+	<app_feature name="com.oplus.fullscene_plc_charge.support" args="boolean:true"/>
+
+	<app_feature name="com.android.settings.disable_multi_user_low_mem" args="boolean:true"/>
+
+	<app_feature name="com.android.settings.network_access_permission"/>
+
+	<app_feature name="os.graphic.gallery.collage.livephoto" args="boolean:true"/>
+
+	<app_feature name="com.oplus.screenrecorder.default.close.touch" args="boolean:true"/>
+
+	<app_feature name="com.oplus.screenrecorder.dynamic_frame_rate_limit" args="int:30"/>
+
+	<app_feature name="com.android.settings.sale_encry_info_support" args="boolean:true"/>
+
+	<app_feature name="com.oplus.wallpapers.os_version_type" args="String:LIGHT_WEIGHT_HIGH"/>
+
+	<app_feature name="com.oplus.wallpapers.ai_camera_movement" args="boolean:false"/>
+
+	<app_feature name="com.oplus.wallpapers.video_wallpaper" args="boolean:false"/>
+
+	<app_feature name="com.oplus.wallpapers.livephoto_wallpaper" args="boolean:false"/>
+
+	<app_feature name="com.oplus.screenshot.light" args="boolean:true"/>
+
+	<app_feature name="com.oplus.smartsidebar.default.off"/>
+
+	<app_feature name="os.graphic.gallery.photoeditor.olive.slow_motion" args="boolean:false"/>
+
+	<app_feature name="com.android.settings_dark_mode_style_enable" args="boolean:true"/>
+
+	<app_feature name="pre.open.camera.from.launcher"/>
+
+	<app_feature name="com.oplus.mediaturbo.window_mode_notify" args="boolean:true"/>
+
+	<app_feature name="com.oplus.actionbutton_title_unified_show" args="boolean:true"/>
+
+	<app_feature name="com.oplus.actionbutton_title_unified_show_ENABLE" args="boolean:true"/>
+
+	<app_feature name="com.coloros.gamesettings.support" args="boolean:true"/>
+
+	<app_feature name="com.oplus.lockassistant.hide_region_bootreg_tos" args="boolean:true"/>
+
+	<app_feature name="com.android.launcher.SWIPE_UP_OVERLAY_LIGHT_ENABLE" args="boolean:true"/>
+
+</extend_features>
+
+<!-- Timestamp 2026-10-29T16:20:00 #463ab5ff-a2b2-444f-8adf-d505f7cd7d09 -->
+
